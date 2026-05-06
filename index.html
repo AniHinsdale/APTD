@@ -52,6 +52,10 @@ button {
     border-radius:8px;
     font-size:13px;
 }
+
+.highlight {
+    background:#fff3cd;
+}
 </style>
 
 </head>
@@ -61,7 +65,7 @@ button {
 <h2>Dental Antibiotic Prophylaxis Clinical Decision Support Tool</h2>
 
 <!-- =========================
-STEP 1 CARDIAC RISK
+STEP 1 CARDIAC (ⓘ SYSTEM RESTORED)
 ========================= -->
 <div class="card">
 
@@ -78,17 +82,32 @@ Does the patient have ANY of the following high-risk cardiac conditions?
 <label>
 <input type="checkbox" id="prosthetic_valve">
 Prosthetic cardiac valve (mechanical, bioprosthetic, TAVR, homograft, Melody valve)
+<button class="infoBtn" onclick="toggleInfo('c1')">ⓘ</button>
 </label>
+
+<div class="infoBox" id="c1">
+Includes mechanical valves, bioprosthetic valves, transcatheter aortic valves (TAVR), homografts, and pulmonary valve conduits such as Melody valve.
+</div>
 
 <label>
 <input type="checkbox" id="valve_repair">
 Valve repair with prosthetic material (ring, clip, chordae)
+<button class="infoBtn" onclick="toggleInfo('c2')">ⓘ</button>
 </label>
+
+<div class="infoBox" id="c2">
+Includes annuloplasty rings, MitraClip, artificial chordae.
+</div>
 
 <label>
 <input type="checkbox" id="lvad">
 Left ventricular assist device (LVAD)
+<button class="infoBtn" onclick="toggleInfo('c3')">ⓘ</button>
 </label>
+
+<div class="infoBox" id="c3">
+Mechanical circulatory support device for advanced heart failure.
+</div>
 
 <hr>
 
@@ -97,7 +116,12 @@ Left ventricular assist device (LVAD)
 <label>
 <input type="checkbox" id="ie">
 History of infective endocarditis
+<button class="infoBtn" onclick="toggleInfo('c4')">ⓘ</button>
 </label>
+
+<div class="infoBox" id="c4">
+Any prior episode of infective endocarditis (treated or recurrent).
+</div>
 
 <hr>
 
@@ -114,12 +138,17 @@ History of infective endocarditis
 <label>
 <input type="checkbox" id="transplant">
 Cardiac transplant with valvulopathy
+<button class="infoBtn" onclick="toggleInfo('c5')">ⓘ</button>
 </label>
+
+<div class="infoBox" id="c5">
+Transplant recipients with valvular dysfunction due to structural abnormalities.
+</div>
 
 </div>
 
 <!-- =========================
-ASSIST INPUT (ENHANCED VISIBILITY)
+ASSIST (ENHANCED FONT + EXPANDED LOGIC)
 ========================= -->
 <div class="card">
 
@@ -133,12 +162,12 @@ placeholder="e.g., TAVR, Melody valve, pacemaker, mitral valve prolapse">
 
 <button onclick="assist()">Analyze</button>
 
-<div id="assist_output" class="small" style="margin-top:10px;"></div>
+<div id="assist_output" style="font-size:15px; margin-top:10px;"></div>
 
 </div>
 
 <!-- =========================
-NO HIGH-RISK OPTION (CORRECT POSITION)
+NO HIGH-RISK (MOVED AFTER ASSIST)
 ========================= -->
 <div class="card">
 
@@ -150,7 +179,7 @@ NO HIGH-RISK OPTION (CORRECT POSITION)
 </div>
 
 <!-- =========================
-STEP 2 PROCEDURE (RESTORED ⓘ SYSTEM)
+STEP 2 PROCEDURE (ⓘ SYSTEM RESTORED)
 ========================= -->
 <div class="card">
 
@@ -163,7 +192,7 @@ Gingival / periodontal manipulation
 </label>
 
 <div class="infoBox" id="p1">
-<strong>Definition:</strong> Procedures involving gingival or periodontal tissues.<br><br>
+<strong>Definition:</strong> Gingival/periodontal tissue manipulation.<br><br>
 <strong>Examples:</strong> Scaling, root planing, periodontal probing, flap surgery, crown lengthening
 </div>
 
@@ -174,8 +203,8 @@ Periapical / root apex involvement
 </label>
 
 <div class="infoBox" id="p2">
-<strong>Definition:</strong> Procedures involving periapical tissues or root apex.<br><br>
-<strong>Examples:</strong> Tooth extraction, endodontic surgery (apicoectomy)
+<strong>Definition:</strong> Root apex or periapical manipulation.<br><br>
+<strong>Examples:</strong> Extraction, apicoectomy, endodontic surgery
 </div>
 
 <label>
@@ -185,14 +214,14 @@ Oral mucosal perforation
 </label>
 
 <div class="infoBox" id="p3">
-<strong>Definition:</strong> Procedures that perforate oral mucosa.<br><br>
-<strong>Examples:</strong> Biopsy, implant placement, periodontal surgery, surgical extractions
+<strong>Definition:</strong> Oral mucosal penetration.<br><br>
+<strong>Examples:</strong> Biopsy, implant placement, periodontal surgery
 </div>
 
 </div>
 
 <!-- =========================
-STEP 3 ALLERGY
+STEP 3 ALLERGY (UPDATED)
 ========================= -->
 <div class="card">
 <h3>Step 3: Does the patient have any allergies?</h3>
@@ -204,9 +233,6 @@ STEP 3 ALLERGY
 <div id="output"></div>
 <div id="reasoning" class="small"></div>
 
-<!-- =========================
-SCRIPT
-========================= -->
 <script>
 
 function toggleInfo(id){
@@ -214,32 +240,74 @@ function toggleInfo(id){
     el.style.display = (el.style.display === "block") ? "none" : "block";
 }
 
-/* ASSIST TOOL */
+/* =========================
+UPDATED ASSIST FUNCTION (DROP-IN)
+========================= */
 function assist(){
+
     let input = assist_input.value.toLowerCase();
     let out = assist_output;
 
-    const match = (arr)=>arr.some(x=>input.includes(x));
+    function has(words){
+        return words.some(w => input.includes(w));
+    }
 
-    if(match(["mitral valve prolapse","mvp"]))
-        return out.innerHTML="❌ Not a high-risk cardiac condition.";
+    // ❌ EXCLUSIONS (GUIDELINE-ALIGNED)
+    if (has(["mitral valve prolapse","mvp"])) {
+        out.innerHTML = "❌ Mitral valve prolapse is NOT a high-risk condition. No prophylaxis indicated.";
+        none_cardiac.checked = true;
+        return;
+    }
 
-    if(match(["pacemaker","icd"]))
-        return out.innerHTML="❌ Cardiac devices do NOT qualify.";
+    if (has(["bicuspid aortic valve"])) {
+        out.innerHTML = "❌ Bicuspid aortic valve does NOT require prophylaxis.";
+        none_cardiac.checked = true;
+        return;
+    }
 
-    if(match(["tavr","prosthetic","melody"]))
-        return out.innerHTML="🟢 Suggest: Prosthetic valve category.";
+    if (has(["pacemaker","icd","defibrillator","cardiac device"])) {
+        out.innerHTML = "❌ Cardiac implantable electronic devices do NOT require prophylaxis.";
+        none_cardiac.checked = true;
+        return;
+    }
 
-    if(match(["endocarditis"]))
-        return out.innerHTML="🟢 Suggest: Prior infective endocarditis.";
+    if (has(["aortic stenosis","mitral stenosis","calcified valve"])) {
+        out.innerHTML = "❌ Native valvular disease alone does NOT qualify.";
+        none_cardiac.checked = true;
+        return;
+    }
 
-    if(match(["cyanotic","chd"]))
-        return out.innerHTML="🟢 Suggest: Congenital heart disease.";
+    if (has(["rheumatic"])) {
+        out.innerHTML = "❌ Rheumatic heart disease alone does NOT qualify.";
+        none_cardiac.checked = true;
+        return;
+    }
 
-    return out.innerHTML="⚠️ No match. Please classify manually.";
+    // ✅ QUALIFYING
+    if (has(["tavr","prosthetic","mechanical valve","melody"])) {
+        prosthetic_valve.parentElement.classList.add("highlight");
+        out.innerHTML = "✅ Suggest: Prosthetic cardiac valve (including transcatheter valves such as TAVR or Melody valve).";
+        return;
+    }
+
+    if (has(["endocarditis"])) {
+        ie.parentElement.classList.add("highlight");
+        out.innerHTML = "✅ Suggest: Prior infective endocarditis.";
+        return;
+    }
+
+    if (has(["cyanotic","chd"])) {
+        chd_unrepaired.parentElement.classList.add("highlight");
+        out.innerHTML = "✅ Suggest: Congenital heart disease category.";
+        return;
+    }
+
+    out.innerHTML = "⚠️ Condition not clearly classified. Please select manually.";
 }
 
-/* MAIN LOGIC */
+/* =========================
+MAIN LOGIC (UNCHANGED)
+========================= */
 function calculate(){
 
     let cardiac =
