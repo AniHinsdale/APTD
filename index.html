@@ -8,26 +8,11 @@
 
 <style>
 body { font-family: sans-serif; background:#f6f6f6; padding:16px; }
-
-.card {
-    background:white;
-    padding:16px;
-    border-radius:12px;
-    margin-bottom:16px;
-}
+.card { background:white; padding:16px; border-radius:12px; margin-bottom:16px; }
 
 label { display:block; margin:6px 0; }
 
-button {
-    padding:10px;
-    width:100%;
-    margin-top:8px;
-    border:none;
-    background:#007AFF;
-    color:white;
-    border-radius:8px;
-    font-size:16px;
-}
+button { padding:10px; width:100%; margin-top:8px; }
 
 .result { padding:16px; border-radius:10px; margin-top:10px; }
 .yes { background:#d4edda; }
@@ -53,7 +38,6 @@ button {
     font-size:13px;
 }
 </style>
-
 </head>
 
 <body>
@@ -61,7 +45,7 @@ button {
 <h2>Dental Antibiotic Prophylaxis Clinical Decision Support Tool</h2>
 
 <!-- =========================
-STEP 1 CARDIAC RISK
+STEP 1 CARDIAC
 ========================= -->
 <div class="card">
 
@@ -78,16 +62,27 @@ Does the patient have ANY of the following high-risk cardiac conditions?
 <label>
 <input type="checkbox" id="prosthetic_valve">
 Prosthetic cardiac valve (mechanical, bioprosthetic, TAVR, homograft, Melody valve)
+<button class="infoBtn" onclick="toggleInfo('i1')">ⓘ</button>
 </label>
+
+<div class="infoBox" id="i1">
+Includes mechanical valves, TAVR, bioprosthetic valves, homografts, and transcatheter pulmonary valves such as Melody valve.
+</div>
 
 <label>
 <input type="checkbox" id="valve_repair">
 Valve repair with prosthetic material (ring, clip, chordae)
+<button class="infoBtn" onclick="toggleInfo('i2')">ⓘ</button>
 </label>
+
+<div class="infoBox" id="i2">
+Includes annuloplasty rings, MitraClip, artificial chordae.
+</div>
 
 <label>
 <input type="checkbox" id="lvad">
 Left ventricular assist device (LVAD)
+<button class="infoBtn" onclick="toggleInfo('i3')">ⓘ</button>
 </label>
 
 <hr>
@@ -97,6 +92,7 @@ Left ventricular assist device (LVAD)
 <label>
 <input type="checkbox" id="ie">
 History of infective endocarditis
+<button class="infoBtn" onclick="toggleInfo('i4')">ⓘ</button>
 </label>
 
 <hr>
@@ -114,12 +110,13 @@ History of infective endocarditis
 <label>
 <input type="checkbox" id="transplant">
 Cardiac transplant with valvulopathy
+<button class="infoBtn" onclick="toggleInfo('i5')">ⓘ</button>
 </label>
 
 </div>
 
 <!-- =========================
-ASSIST INPUT (ENHANCED VISIBILITY)
+ASSIST (UPDATED FONT SIZE)
 ========================= -->
 <div class="card">
 
@@ -128,7 +125,7 @@ If unsure, please enter specific cardiac condition here:
 </div>
 
 <input id="assist_input"
-style="width:100%; padding:14px; font-size:16px; border-radius:8px; border:1px solid #ccc;"
+style="width:100%; padding:12px; font-size:16px; margin-top:8px;"
 placeholder="e.g., TAVR, Melody valve, pacemaker, mitral valve prolapse">
 
 <button onclick="assist()">Analyze</button>
@@ -138,7 +135,7 @@ placeholder="e.g., TAVR, Melody valve, pacemaker, mitral valve prolapse">
 </div>
 
 <!-- =========================
-OVERRIDE OPTION (NOW AFTER ASSIST)
+NO HIGH-RISK (MOVED HERE)
 ========================= -->
 <div class="card">
 
@@ -168,7 +165,7 @@ STEP 2 PROCEDURE
 </div>
 
 <!-- =========================
-STEP 3 ALLERGY
+STEP 3 ALLERGY (UPDATED)
 ========================= -->
 <div class="card">
 <h3>Step 3: Does the patient have any allergies?</h3>
@@ -180,10 +177,12 @@ STEP 3 ALLERGY
 <div id="output"></div>
 <div id="reasoning" class="small"></div>
 
-<!-- =========================
-SCRIPT
-========================= -->
 <script>
+
+function toggleInfo(id){
+    let el = document.getElementById(id);
+    el.style.display = (el.style.display === "block") ? "none" : "block";
+}
 
 function assist(){
     let input = assist_input.value.toLowerCase();
@@ -212,19 +211,19 @@ function assist(){
 function calculate(){
 
     let cardiac =
-        prosthetic_valve.checked ||
-        valve_repair.checked ||
-        lvad.checked ||
-        ie.checked ||
-        chd_unrepaired.checked ||
-        chd_residual.checked ||
-        chd_recent.checked ||
-        transplant.checked;
+        !none_cardiac.checked && (
+            prosthetic_valve.checked ||
+            valve_repair.checked ||
+            lvad.checked ||
+            ie.checked ||
+            chd_unrepaired.checked ||
+            chd_residual.checked ||
+            chd_recent.checked ||
+            transplant.checked
+        );
 
     let procedure =
         gingiva.checked || periapical.checked || mucosa.checked;
-
-    if(none_cardiac.checked) cardiac = false;
 
     if(!cardiac){
         output.innerHTML = `<div class="result no">❌ No prophylaxis indicated</div>`;
@@ -238,14 +237,13 @@ function calculate(){
         return;
     }
 
-    let abx = allergy.checked ? "Azithromycin 500 mg PO" : "Amoxicillin 2 g PO";
+    let abx = allergy.checked ? "Azithromycin" : "Amoxicillin 2g PO";
 
     output.innerHTML = `
     <div class="result yes">
     ✅ Prophylaxis indicated<br><br>
     ${abx}
     </div>`;
-
 }
 
 </script>
