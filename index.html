@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dental Antibiotic Prophylaxis Calculator</title>
+<title>Dental Antibiotic Prophylaxis Tool</title>
 
 <style>
-body { font-family: sans-serif; padding:16px; background:#f7f7f7; }
-.card { background:#fff; padding:16px; border-radius:12px; margin-bottom:16px; }
+body { font-family: sans-serif; background:#f6f6f6; padding:16px; }
+.card { background:white; padding:16px; border-radius:12px; margin-bottom:16px; }
 button { width:100%; padding:12px; margin-top:8px; }
-.result { padding:16px; border-radius:12px; }
+.result { padding:16px; border-radius:12px; margin-top:12px; }
 .yes { background:#d4edda; }
 .no { background:#f8d7da; }
 .small { font-size:13px; color:#555; }
-.highlight { background:#fff3cd !important; transition:0.3s; }
-textarea, input { width:100%; margin-top:6px; padding:8px; }
+textarea, input { width:100%; padding:8px; margin-top:6px; }
+.highlight { background:#fff3cd; }
 </style>
 </head>
 
@@ -22,238 +22,198 @@ textarea, input { width:100%; margin-top:6px; padding:8px; }
 
 <h2>Dental Antibiotic Prophylaxis Tool</h2>
 
-<!-- CARDIAC -->
+<!-- CARDIAC SECTION -->
 <div class="card">
-<h3>Step 1: High-Risk Cardiac Conditions</h3>
+<h3>Step 1: Cardiac Conditions</h3>
 
-<strong>Prosthetic cardiac valves or valve repair:</strong><br>
-<label><input type="checkbox" id="prosthetic_valve">
-Prosthetic cardiac valve (including transcatheter valves or homografts)
-</label>
-
-<label><input type="checkbox" id="valve_repair">
-Valve repair with prosthetic material (annuloplasty ring, chord, clip)
-</label>
-
-<label><input type="checkbox" id="lvad">
-Left ventricular assist device or implantable heart support device
-</label>
-
-<br><br>
-
-<label><input type="checkbox" id="ie">
-Previous, recurrent, or relapsed infective endocarditis
-</label>
-
-<br><br>
-
-<strong>Congenital heart disease:</strong><br>
-
-<label><input type="checkbox" id="chd_unrepaired">
-Unrepaired cyanotic congenital heart disease (including shunts/conduits)
-</label>
-
-<label><input type="checkbox" id="chd_residual">
-Repaired congenital heart disease with residual shunt or valvular regurgitation
-at or adjacent to prosthetic patch or device
-</label>
-
-<label><input type="checkbox" id="chd_recent">
-Completely repaired congenital heart disease with prosthetic material (within 6 months)
-</label>
-
-<label><input type="checkbox" id="pulmonary_valve">
-Pulmonary valve or conduit (e.g., Melody valve, Contegra conduit)
-</label>
-
-<br>
-
-<label><input type="checkbox" id="transplant">
-Cardiac transplant with valvular regurgitation due to structurally abnormal valve
+<label>
+<input type="checkbox" id="none_cardiac" onclick="toggleNone()">
+<strong>None of the high-risk cardiac conditions apply</strong>
 </label>
 
 <hr>
 
-<strong>Non-qualifying conditions (do NOT select):</strong>
-<div class="small">
-Pacemaker, ICD, coronary stents, vascular grafts, dialysis access, vena cava filters,
-septal closure devices (fully closed), ventriculoatrial shunts
+<label><input type="checkbox" id="prosthetic_valve"> Prosthetic cardiac valve (including TAVR, homograft)</label>
+<label><input type="checkbox" id="valve_repair"> Valve repair with prosthetic material (ring, clip, chord)</label>
+<label><input type="checkbox" id="lvad"> Left ventricular assist device (LVAD)</label>
+
+<label><input type="checkbox" id="ie"> Prior infective endocarditis</label>
+
+<label><input type="checkbox" id="chd_unrepaired"> Unrepaired cyanotic congenital heart disease</label>
+<label><input type="checkbox" id="chd_residual"> Repaired CHD with residual shunt/regurgitation</label>
+<label><input type="checkbox" id="chd_recent"> Repaired CHD with prosthetic material < 6 months</label>
+
+<label><input type="checkbox" id="pulmonary_valve"> Pulmonary valve/conduit (Melody, Contegra)</label>
+
+<label><input type="checkbox" id="transplant"> Cardiac transplant with valvulopathy</label>
+
+<div class="small" style="margin-top:10px;">
+<strong>Common non-qualifying conditions:</strong><br>
+Mitral valve prolapse, bicuspid aortic valve, aortic stenosis, pacemaker, ICD,
+coronary stents, CABG, septal closure device (complete), vascular grafts
 </div>
-
-<hr>
-
-<strong>Optional documentation only:</strong>
-<textarea id="free_text" placeholder="Enter diagnosis (does not affect decision)"></textarea>
-
-<br>
-
-<strong>Assist input:</strong>
-<input type="text" id="assist_input" placeholder="e.g., pacemaker, TAVR, TOF">
-<button onclick="runAssist()">Analyze condition</button>
-<div id="assist_output" class="small"></div>
-
 </div>
 
 <!-- PROCEDURE -->
 <div class="card">
 <h3>Step 2: Procedure</h3>
-<label><input type="checkbox" id="gingiva"> Gingival manipulation</label>
-<label><input type="checkbox" id="periapical"> Tooth root/apical involvement</label>
-<label><input type="checkbox" id="mucosa"> Oral mucosal perforation</label>
+<label><input type="checkbox" id="gingiva"> Gingival manipulation / scaling</label>
+<label><input type="checkbox" id="periapical"> Tooth extraction / apical surgery</label>
+<label><input type="checkbox" id="mucosa"> Mucosal perforation</label>
 </div>
 
 <!-- ALLERGY -->
 <div class="card">
-<h3>Step 3: Allergy & Route</h3>
-<label><input type="checkbox" id="mild"> Penicillin allergy (mild)</label>
-<label><input type="checkbox" id="severe"> Penicillin allergy (severe/anaphylaxis)</label>
-<label><input type="checkbox" id="no_po"> Cannot take oral medication</label>
+<h3>Step 3: Allergy</h3>
+<label><input type="checkbox" id="allergy"> Penicillin allergy</label>
 </div>
 
-<!-- PEDIATRIC -->
+<!-- ASSIST TOOL -->
 <div class="card">
-<h3>Step 4: Patient Type</h3>
-<label><input type="checkbox" id="pediatric" onchange="toggleWeight()"> Pediatric patient</label>
+<h3>Assist: Enter Cardiac Condition</h3>
 
-<div id="weight_box" style="display:none;">
-Weight (kg): <input type="number" id="weight">
-</div>
+<input type="text" id="assist_input" placeholder="e.g., mitral valve prolapse, TAVR, pacemaker">
+<button onclick="runAssist()">Analyze</button>
+
+<div id="assist_output" class="small" style="margin-top:8px;"></div>
 </div>
 
 <button onclick="calculate()">Calculate</button>
 
 <div id="output"></div>
 
-<!-- ✅ DISCLAIMER ADDED HERE -->
-<div style="font-size:12px;color:#666;margin-top:14px;text-align:center;">
-For educational use only. Not a substitute for clinical judgment or guidelines.
+<div class="small" style="margin-top:12px;text-align:center;">
+For educational use only. Not a substitute for clinical judgment.
 </div>
 
 <script>
 
-function toggleWeight(){
-    weight_box.style.display = pediatric.checked ? "block" : "none";
+/* =========================
+   TOGGLE LOGIC
+========================= */
+function toggleNone(){
+    if (none_cardiac.checked){
+        document.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+            if(cb.id !== "none_cardiac") cb.checked = false;
+        });
+    }
 }
 
-/* ASSIST MODULE */
+document.querySelectorAll('input[type=checkbox]').forEach(cb=>{
+    cb.addEventListener('change', ()=>{
+        if(cb.id !== "none_cardiac" && cb.checked){
+            none_cardiac.checked = false;
+        }
+    });
+});
+
+/* =========================
+   ASSIST TOOL (~30 CONDITIONS)
+========================= */
 function runAssist(){
 
     let input = assist_input.value.toLowerCase();
     let out = assist_output;
 
-    function has(words){
-        return words.some(w => input.includes(w));
-    }
+    const has = (arr)=>arr.some(w=>input.includes(w));
 
-    if (has(["pacemaker","icd","defibrillator"])) {
-        out.innerHTML = "❌ Not a qualifying condition.";
-        return;
-    }
+    // ❌ NON-QUALIFYING (common real-world cases)
+    if (has(["mitral valve prolapse","mvp"])) return out.innerHTML="❌ No prophylaxis (not high risk).";
+    if (has(["bicuspid aortic valve"])) return out.innerHTML="❌ No prophylaxis.";
+    if (has(["aortic stenosis"])) return out.innerHTML="❌ No prophylaxis.";
+    if (has(["pacemaker","icd","defibrillator"])) return out.innerHTML="❌ No prophylaxis (cardiac device).";
+    if (has(["coronary stent","stent"])) return out.innerHTML="❌ No prophylaxis.";
+    if (has(["cabg","bypass"])) return out.innerHTML="❌ No prophylaxis.";
+    if (has(["septal closure","asd device","pfo device"])) return out.innerHTML="❌ No prophylaxis (if fully closed).";
+    if (has(["vascular graft","hemodialysis"])) return out.innerHTML="❌ No prophylaxis.";
+    if (has(["vena cava filter"])) return out.innerHTML="❌ No prophylaxis.";
+    if (has(["rheumatic"])) return out.innerHTML="❌ No prophylaxis.";
 
-    if (has(["tavr","prosthetic valve"])) {
-        prosthetic_valve.parentElement.classList.add("highlight");
-        out.innerHTML = "✅ Suggest: Prosthetic cardiac valve";
-        return;
-    }
+    // ✅ QUALIFYING CONDITIONS
+    if (has(["prosthetic valve","tavr","mechanical valve","bioprosthetic"]))
+        return out.innerHTML="✅ Prosthetic valve → select in tool.";
 
-    if (has(["valve repair","clip","annuloplasty"])) {
-        valve_repair.parentElement.classList.add("highlight");
-        out.innerHTML = "✅ Suggest: Valve repair with prosthetic material";
-        return;
-    }
+    if (has(["annuloplasty","valve repair","clip","mitraclip","chord"]))
+        return out.innerHTML="✅ Valve repair with prosthetic material.";
 
-    if (has(["endocarditis"])) {
-        ie.parentElement.classList.add("highlight");
-        out.innerHTML = "✅ Suggest: Prior infective endocarditis";
-        return;
-    }
+    if (has(["lvad","ventricular assist"]))
+        return out.innerHTML="✅ LVAD (high risk).";
 
-    if (has(["cyanotic"])) {
-        chd_unrepaired.parentElement.classList.add("highlight");
-        out.innerHTML = "✅ Suggest: Unrepaired cyanotic congenital heart disease";
-        return;
-    }
+    if (has(["endocarditis"]))
+        return out.innerHTML="✅ Prior infective endocarditis.";
 
-    out.innerHTML = "⚠️ No match found.";
+    if (has(["cyanotic","tetralogy","tof","transposition"]))
+        return out.innerHTML="✅ Unrepaired cyanotic CHD.";
+
+    if (has(["residual shunt","residual defect"]))
+        return out.innerHTML="✅ Repaired CHD with residual defect.";
+
+    if (has(["<6 months","6 months","recent repair"]))
+        return out.innerHTML="✅ CHD repair within 6 months.";
+
+    if (has(["melody","contegra","pulmonary valve","conduit"]))
+        return out.innerHTML="✅ Pulmonary valve/conduit.";
+
+    if (has(["transplant"]))
+        return out.innerHTML="✅ Cardiac transplant with valvulopathy.";
+
+    out.innerHTML="⚠️ Not recognized. Please classify manually.";
 }
 
-/* MAIN LOGIC */
+/* =========================
+   MAIN CALCULATION
+========================= */
 function calculate(){
 
     let cardiac =
-        prosthetic_valve.checked ||
-        valve_repair.checked ||
-        lvad.checked ||
-        ie.checked ||
-        chd_unrepaired.checked ||
-        chd_residual.checked ||
-        chd_recent.checked ||
-        pulmonary_valve.checked ||
-        transplant.checked;
+        !none_cardiac.checked && (
+            prosthetic_valve.checked ||
+            valve_repair.checked ||
+            lvad.checked ||
+            ie.checked ||
+            chd_unrepaired.checked ||
+            chd_residual.checked ||
+            chd_recent.checked ||
+            pulmonary_valve.checked ||
+            transplant.checked
+        );
 
     let procedure =
         gingiva.checked || periapical.checked || mucosa.checked;
 
     let reasons = [];
-    if (prosthetic_valve.checked) reasons.push("prosthetic valve");
-    if (valve_repair.checked) reasons.push("valve repair device");
-    if (lvad.checked) reasons.push("LVAD");
-    if (ie.checked) reasons.push("infective endocarditis history");
-    if (chd_unrepaired.checked) reasons.push("unrepaired congenital heart disease");
-    if (chd_residual.checked) reasons.push("residual congenital defect");
-    if (chd_recent.checked) reasons.push("recent repair (<6 months)");
-    if (pulmonary_valve.checked) reasons.push("pulmonary valve/conduit");
-    if (transplant.checked) reasons.push("transplant valvular disease");
+    if(prosthetic_valve.checked) reasons.push("prosthetic valve");
+    if(valve_repair.checked) reasons.push("valve repair");
+    if(lvad.checked) reasons.push("LVAD");
+    if(ie.checked) reasons.push("prior endocarditis");
+    if(chd_unrepaired.checked) reasons.push("cyanotic CHD");
+    if(chd_residual.checked) reasons.push("residual CHD");
+    if(chd_recent.checked) reasons.push("recent CHD repair");
+    if(pulmonary_valve.checked) reasons.push("pulmonary conduit");
+    if(transplant.checked) reasons.push("transplant valvulopathy");
 
-    let proc = [];
-    if (gingiva.checked) proc.push("gingival manipulation");
-    if (periapical.checked) proc.push("tooth root involvement");
-    if (mucosa.checked) proc.push("mucosal perforation");
-
-    let out = document.getElementById("output");
-
-    if (!cardiac){
-        out.innerHTML = `<div class="result no">❌ No prophylaxis indicated</div>`;
+    if(!cardiac){
+        output.innerHTML = `<div class="result no">❌ No prophylaxis indicated<br><div class="small">No high-risk cardiac condition present.</div></div>`;
         return;
     }
 
-    if (!procedure){
-        out.innerHTML = `<div class="result no">❌ No prophylaxis indicated</div>`;
+    if(!procedure){
+        output.innerHTML = `<div class="result no">❌ No prophylaxis indicated<br><div class="small">Procedure does not meet criteria.</div></div>`;
         return;
     }
 
-    let antibiotic = "";
+    let abx = allergy.checked
+        ? "Azithromycin or alternative regimen"
+        : "Amoxicillin 2g PO";
 
-    if (!mild.checked && !severe.checked){
-        antibiotic = !no_po.checked
-            ? "Amoxicillin 2 g PO"
-            : "Ampicillin 2 g IM/IV or Cefazolin/Ceftriaxone 1 g IM/IV";
-    }
-    else if (mild.checked){
-        antibiotic = !no_po.checked
-            ? "Cephalexin OR Azithromycin OR Clarithromycin OR Doxycycline"
-            : "Cefazolin/Ceftriaxone IM/IV";
-    }
-    else {
-        antibiotic = !no_po.checked
-            ? "Azithromycin OR Clarithromycin OR Doxycycline"
-            : "Consult specialist";
-    }
-
-    let note = free_text.value;
-
-    out.innerHTML = `
+    output.innerHTML = `
     <div class="result yes">
     ✅ Prophylaxis indicated<br><br>
-
-    <strong>${antibiotic}</strong><br><br>
-
+    <strong>${abx}</strong><br><br>
     <div class="small">
     Cardiac: ${reasons.join(", ")}<br>
-    Procedure: ${proc.join(", ")}
+    Procedure: dental invasive procedure
     </div>
-
-    ${note ? `<br><div class="small">Note: ${note}</div>` : ""}
     </div>`;
 }
 
