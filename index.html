@@ -36,11 +36,6 @@ button { padding:10px; width:100%; margin-top:8px; }
     border-radius:8px;
     font-size:13px;
 }
-
-.highlight {
-    background:#fff3cd;
-    border-radius:6px;
-}
 </style>
 </head>
 
@@ -49,26 +44,28 @@ button { padding:10px; width:100%; margin-top:8px; }
 <h2>Dental Antibiotic Prophylaxis CDS Tool</h2>
 
 <!-- =========================
-STEP 1 CARDIAC (GRANULAR)
+STEP 1 CARDIAC
 ========================= -->
 <div class="card">
+
 <h3>Step 1: Cardiac Risk Assessment</h3>
 
-<div class="small"><strong>Question:</strong> Does the patient have ANY high-risk cardiac condition?</div>
+<div class="small">
+Does the patient have ANY of the following high-risk cardiac conditions?
+</div>
 
 <hr>
 
-<!-- PROSTHETIC / VALVE -->
 <strong>Prosthetic / valve-related disease</strong>
 
 <label>
 <input type="checkbox" id="prosthetic_valve">
-Prosthetic cardiac valve (mechanical, bioprosthetic, TAVR, homograft)
+Prosthetic cardiac valve (mechanical, bioprosthetic, TAVR, homograft, Melody valve)
 <button class="infoBtn" onclick="toggleInfo('i1')">ⓘ</button>
 </label>
+
 <div class="infoBox" id="i1">
-Definition: Any prosthetic valve material replacing native valve tissue.<br>
-Examples: mechanical valve, TAVR, bioprosthetic valve, homograft
+Includes mechanical valves, TAVR, bioprosthetic valves, homografts, and transcatheter pulmonary valves such as Melody valve.
 </div>
 
 <label>
@@ -76,6 +73,7 @@ Examples: mechanical valve, TAVR, bioprosthetic valve, homograft
 Valve repair with prosthetic material (ring, clip, chordae)
 <button class="infoBtn" onclick="toggleInfo('i2')">ⓘ</button>
 </label>
+
 <div class="infoBox" id="i2">
 Includes annuloplasty rings, MitraClip, artificial chordae.
 </div>
@@ -85,9 +83,6 @@ Includes annuloplasty rings, MitraClip, artificial chordae.
 Left ventricular assist device (LVAD)
 <button class="infoBtn" onclick="toggleInfo('i3')">ⓘ</button>
 </label>
-<div class="infoBox" id="i3">
-Mechanical circulatory support device.
-</div>
 
 <hr>
 
@@ -98,21 +93,14 @@ Mechanical circulatory support device.
 History of infective endocarditis
 <button class="infoBtn" onclick="toggleInfo('i4')">ⓘ</button>
 </label>
-<div class="infoBox" id="i4">
-Any prior episode of infective endocarditis (recurrent or resolved).
-</div>
 
 <hr>
 
 <strong>Congenital heart disease</strong>
 
 <label><input type="checkbox" id="chd_unrepaired"> Unrepaired cyanotic congenital heart disease</label>
-<label><input type="checkbox" id="chd_residual"> Repaired CHD with residual defect/shunt</label>
+<label><input type="checkbox" id="chd_residual"> Repaired CHD with residual defect</label>
 <label><input type="checkbox" id="chd_recent"> Repaired CHD with prosthetic material < 6 months</label>
-
-<div class="small">
-Includes palliative shunts and conduits in cyanotic lesions.
-</div>
 
 <hr>
 
@@ -123,9 +111,6 @@ Includes palliative shunts and conduits in cyanotic lesions.
 Cardiac transplant with valvulopathy
 <button class="infoBtn" onclick="toggleInfo('i5')">ⓘ</button>
 </label>
-<div class="infoBox" id="i5">
-Transplant patients with structurally abnormal valves causing regurgitation.
-</div>
 
 <hr>
 
@@ -137,18 +122,40 @@ Transplant patients with structurally abnormal valves causing regurgitation.
 </div>
 
 <!-- =========================
+ASSIST PROMPT (NO LABEL)
+========================= -->
+<div class="card">
+
+<div class="small">
+If unsure, please enter specific cardiac condition here:
+</div>
+
+<input id="assist_input"
+style="width:100%; padding:12px; font-size:16px; margin-top:8px;"
+placeholder="e.g., TAVR, Melody valve, pacemaker, mitral valve prolapse">
+
+<button onclick="assist()">Analyze</button>
+
+<div id="assist_output" class="small" style="margin-top:10px;"></div>
+
+</div>
+
+<!-- =========================
 STEP 2 PROCEDURE
 ========================= -->
 <div class="card">
-<h3>Step 2: Dental Procedure Risk</h3>
+
+<h3>Step 2: Select Dental Procedure</h3>
 
 <label>
 <input type="checkbox" id="gingiva">
 Gingival / periodontal manipulation
 <button class="infoBtn" onclick="toggleInfo('p1')">ⓘ</button>
 </label>
+
 <div class="infoBox" id="p1">
-Scaling, root planing, probing, flap surgery.
+<strong>Definition:</strong> Gingival or periodontal tissue manipulation.<br>
+<strong>Example:</strong> Scaling, root planing, probing, flap surgery
 </div>
 
 <label>
@@ -156,8 +163,10 @@ Scaling, root planing, probing, flap surgery.
 Periapical / root apex involvement
 <button class="infoBtn" onclick="toggleInfo('p2')">ⓘ</button>
 </label>
+
 <div class="infoBox" id="p2">
-Extraction, apicoectomy, endodontic surgery.
+<strong>Definition:</strong> Root apex or periapical manipulation.<br>
+<strong>Example:</strong> Tooth extraction, endodontic surgery (apicoectomy)
 </div>
 
 <label>
@@ -165,39 +174,25 @@ Extraction, apicoectomy, endodontic surgery.
 Oral mucosal perforation
 <button class="infoBtn" onclick="toggleInfo('p3')">ⓘ</button>
 </label>
+
 <div class="infoBox" id="p3">
-Biopsy, implant placement, periodontal surgery.
+<strong>Definition:</strong> Oral mucosal penetration.<br>
+<strong>Example:</strong> Biopsy, implant placement, periodontal surgery
 </div>
+
 </div>
 
 <!-- =========================
-STEP 3 ALLERGY
+ALLERGY
 ========================= -->
 <div class="card">
 <h3>Step 3: Allergy</h3>
 <label><input type="checkbox" id="allergy"> Penicillin allergy</label>
 </div>
 
-<!-- =========================
-ASSIST TOOL (SAFE CDS MODE)
-========================= -->
-<div class="card">
-<h3>Safe CDS Assistant</h3>
-
-<input id="assist_input" placeholder="e.g., TAVR, pacemaker, mitral valve prolapse">
-
-<button onclick="assist()">Analyze</button>
-
-<div id="assist_output" class="small"></div>
-</div>
-
 <button onclick="calculate()">Calculate</button>
 
-<!-- =========================
-OUTPUT
-========================= -->
 <div id="output"></div>
-
 <div id="reasoning" class="small"></div>
 
 <!-- =========================
@@ -205,46 +200,37 @@ SCRIPT
 ========================= -->
 <script>
 
-/* TOGGLES */
 function toggleInfo(id){
     let el = document.getElementById(id);
     el.style.display = (el.style.display === "block") ? "none" : "block";
 }
 
-/* SAFE ASSIST MODE */
+/* ASSIST TOOL */
 function assist(){
     let input = assist_input.value.toLowerCase();
     let out = assist_output;
 
     const match = (arr)=>arr.some(x=>input.includes(x));
 
-    // NON-QUALIFYING (NO AUTO ACTION)
     if(match(["mitral valve prolapse","mvp"]))
-        return out.innerHTML="❌ Mitral valve prolapse is NOT a high-risk condition.";
+        return out.innerHTML="❌ Not a high-risk cardiac condition.";
 
-    if(match(["pacemaker","icd","defibrillator"]))
+    if(match(["pacemaker","icd"]))
         return out.innerHTML="❌ Cardiac devices do NOT qualify.";
 
-    if(match(["coronary stent","cabg","bypass"]))
-        return out.innerHTML="❌ Not an indication.";
-
-    // QUALIFYING SUGGESTIONS (HIGHLIGHT ONLY)
-    if(match(["tavr","prosthetic valve"]))
-        return out.innerHTML="🟢 Suggest: Prosthetic valve category (manual selection required).";
+    if(match(["tavr","prosthetic","melody"]))
+        return out.innerHTML="🟢 Suggest: Prosthetic valve category.";
 
     if(match(["endocarditis"]))
         return out.innerHTML="🟢 Suggest: Prior infective endocarditis.";
 
-    if(match(["cyanotic"]))
+    if(match(["cyanotic","chd"]))
         return out.innerHTML="🟢 Suggest: Congenital heart disease.";
-
-    if(match(["lvad"]))
-        return out.innerHTML="🟢 Suggest: LVAD.";
 
     return out.innerHTML="⚠️ No match. Please classify manually.";
 }
 
-/* MAIN DECISION ENGINE */
+/* MAIN LOGIC */
 function calculate(){
 
     let cardiac =
@@ -268,33 +254,28 @@ function calculate(){
     if(valve_repair.checked) reason.push("valve repair");
     if(lvad.checked) reason.push("LVAD");
     if(ie.checked) reason.push("prior infective endocarditis");
-    if(chd_unrepaired.checked) reason.push("cyanotic CHD");
-    if(chd_residual.checked) reason.push("residual CHD");
-    if(chd_recent.checked) reason.push("recent CHD repair");
-    if(transplant.checked) reason.push("transplant valvulopathy");
 
     if(!cardiac){
-        output.innerHTML=`<div class="result no">❌ No prophylaxis indicated</div>`;
+        output.innerHTML = `<div class="result no">❌ No prophylaxis indicated</div>`;
         reasoning.innerHTML="";
         return;
     }
 
     if(!procedure){
-        output.innerHTML=`<div class="result no">❌ No prophylaxis indicated</div>`;
+        output.innerHTML = `<div class="result no">❌ No prophylaxis indicated</div>`;
         reasoning.innerHTML="";
         return;
     }
 
     let abx = allergy.checked ? "Azithromycin" : "Amoxicillin 2g PO";
 
-    output.innerHTML=`
+    output.innerHTML = `
     <div class="result yes">
     ✅ Prophylaxis indicated<br><br>
     ${abx}
     </div>`;
 
-    reasoning.innerHTML=`
-    <strong>Reasoning:</strong><br>
+    reasoning.innerHTML = `
     Cardiac risk: ${reason.join(", ")}<br>
     Procedure: high-risk dental procedure
     `;
