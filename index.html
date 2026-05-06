@@ -3,15 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dental Antibiotic Prophylaxis CDS Tool</title>
+
+<title>Dental Antibiotic Prophylaxis Clinical Decision Support Tool</title>
 
 <style>
 body { font-family: sans-serif; background:#f6f6f6; padding:16px; }
-.card { background:white; padding:16px; border-radius:12px; margin-bottom:16px; }
+
+.card {
+    background:white;
+    padding:16px;
+    border-radius:12px;
+    margin-bottom:16px;
+}
 
 label { display:block; margin:6px 0; }
 
-button { padding:10px; width:100%; margin-top:8px; }
+button {
+    padding:10px;
+    width:100%;
+    margin-top:8px;
+    border:none;
+    background:#007AFF;
+    color:white;
+    border-radius:8px;
+    font-size:16px;
+}
 
 .result { padding:16px; border-radius:10px; margin-top:10px; }
 .yes { background:#d4edda; }
@@ -37,14 +53,15 @@ button { padding:10px; width:100%; margin-top:8px; }
     font-size:13px;
 }
 </style>
+
 </head>
 
 <body>
 
-<h2>Dental Antibiotic Prophylaxis CDS Tool</h2>
+<h2>Dental Antibiotic Prophylaxis Clinical Decision Support Tool</h2>
 
 <!-- =========================
-STEP 1 CARDIAC
+STEP 1 CARDIAC RISK
 ========================= -->
 <div class="card">
 
@@ -61,27 +78,16 @@ Does the patient have ANY of the following high-risk cardiac conditions?
 <label>
 <input type="checkbox" id="prosthetic_valve">
 Prosthetic cardiac valve (mechanical, bioprosthetic, TAVR, homograft, Melody valve)
-<button class="infoBtn" onclick="toggleInfo('i1')">ⓘ</button>
 </label>
-
-<div class="infoBox" id="i1">
-Includes mechanical valves, TAVR, bioprosthetic valves, homografts, and transcatheter pulmonary valves such as Melody valve.
-</div>
 
 <label>
 <input type="checkbox" id="valve_repair">
 Valve repair with prosthetic material (ring, clip, chordae)
-<button class="infoBtn" onclick="toggleInfo('i2')">ⓘ</button>
 </label>
-
-<div class="infoBox" id="i2">
-Includes annuloplasty rings, MitraClip, artificial chordae.
-</div>
 
 <label>
 <input type="checkbox" id="lvad">
 Left ventricular assist device (LVAD)
-<button class="infoBtn" onclick="toggleInfo('i3')">ⓘ</button>
 </label>
 
 <hr>
@@ -91,7 +97,6 @@ Left ventricular assist device (LVAD)
 <label>
 <input type="checkbox" id="ie">
 History of infective endocarditis
-<button class="infoBtn" onclick="toggleInfo('i4')">ⓘ</button>
 </label>
 
 <hr>
@@ -109,34 +114,38 @@ History of infective endocarditis
 <label>
 <input type="checkbox" id="transplant">
 Cardiac transplant with valvulopathy
-<button class="infoBtn" onclick="toggleInfo('i5')">ⓘ</button>
-</label>
-
-<hr>
-
-<label>
-<input type="checkbox" id="none_cardiac">
-<strong>No high-risk cardiac condition applies</strong>
 </label>
 
 </div>
 
 <!-- =========================
-ASSIST PROMPT (NO LABEL)
+ASSIST INPUT (ENHANCED VISIBILITY)
 ========================= -->
 <div class="card">
 
-<div class="small">
+<div style="font-size:18px; font-weight:600; margin-bottom:6px;">
 If unsure, please enter specific cardiac condition here:
 </div>
 
 <input id="assist_input"
-style="width:100%; padding:12px; font-size:16px; margin-top:8px;"
+style="width:100%; padding:14px; font-size:16px; border-radius:8px; border:1px solid #ccc;"
 placeholder="e.g., TAVR, Melody valve, pacemaker, mitral valve prolapse">
 
 <button onclick="assist()">Analyze</button>
 
 <div id="assist_output" class="small" style="margin-top:10px;"></div>
+
+</div>
+
+<!-- =========================
+OVERRIDE OPTION (NOW AFTER ASSIST)
+========================= -->
+<div class="card">
+
+<label>
+<input type="checkbox" id="none_cardiac">
+<strong>No high-risk cardiac condition applies</strong>
+</label>
 
 </div>
 
@@ -147,46 +156,22 @@ STEP 2 PROCEDURE
 
 <h3>Step 2: Select Dental Procedure</h3>
 
-<label>
-<input type="checkbox" id="gingiva">
-Gingival / periodontal manipulation
-<button class="infoBtn" onclick="toggleInfo('p1')">ⓘ</button>
-</label>
+<label><input type="checkbox" id="gingiva"> Gingival / periodontal manipulation</label>
+<div class="small">Example: Scaling, root planing, probing, flap surgery</div>
 
-<div class="infoBox" id="p1">
-<strong>Definition:</strong> Gingival or periodontal tissue manipulation.<br>
-<strong>Example:</strong> Scaling, root planing, probing, flap surgery
-</div>
+<label><input type="checkbox" id="periapical"> Periapical / root apex involvement</label>
+<div class="small">Example: Tooth extraction, apicoectomy</div>
 
-<label>
-<input type="checkbox" id="periapical">
-Periapical / root apex involvement
-<button class="infoBtn" onclick="toggleInfo('p2')">ⓘ</button>
-</label>
-
-<div class="infoBox" id="p2">
-<strong>Definition:</strong> Root apex or periapical manipulation.<br>
-<strong>Example:</strong> Tooth extraction, endodontic surgery (apicoectomy)
-</div>
-
-<label>
-<input type="checkbox" id="mucosa">
-Oral mucosal perforation
-<button class="infoBtn" onclick="toggleInfo('p3')">ⓘ</button>
-</label>
-
-<div class="infoBox" id="p3">
-<strong>Definition:</strong> Oral mucosal penetration.<br>
-<strong>Example:</strong> Biopsy, implant placement, periodontal surgery
-</div>
+<label><input type="checkbox" id="mucosa"> Oral mucosal perforation</label>
+<div class="small">Example: Biopsy, implant placement, periodontal surgery</div>
 
 </div>
 
 <!-- =========================
-ALLERGY
+STEP 3 ALLERGY
 ========================= -->
 <div class="card">
-<h3>Step 3: Allergy</h3>
+<h3>Step 3: Does the patient have any allergies?</h3>
 <label><input type="checkbox" id="allergy"> Penicillin allergy</label>
 </div>
 
@@ -200,12 +185,6 @@ SCRIPT
 ========================= -->
 <script>
 
-function toggleInfo(id){
-    let el = document.getElementById(id);
-    el.style.display = (el.style.display === "block") ? "none" : "block";
-}
-
-/* ASSIST TOOL */
 function assist(){
     let input = assist_input.value.toLowerCase();
     let out = assist_output;
@@ -230,30 +209,22 @@ function assist(){
     return out.innerHTML="⚠️ No match. Please classify manually.";
 }
 
-/* MAIN LOGIC */
 function calculate(){
 
     let cardiac =
-        !none_cardiac.checked && (
-            prosthetic_valve.checked ||
-            valve_repair.checked ||
-            lvad.checked ||
-            ie.checked ||
-            chd_unrepaired.checked ||
-            chd_residual.checked ||
-            chd_recent.checked ||
-            transplant.checked
-        );
+        prosthetic_valve.checked ||
+        valve_repair.checked ||
+        lvad.checked ||
+        ie.checked ||
+        chd_unrepaired.checked ||
+        chd_residual.checked ||
+        chd_recent.checked ||
+        transplant.checked;
 
     let procedure =
         gingiva.checked || periapical.checked || mucosa.checked;
 
-    let reason = [];
-
-    if(prosthetic_valve.checked) reason.push("prosthetic valve");
-    if(valve_repair.checked) reason.push("valve repair");
-    if(lvad.checked) reason.push("LVAD");
-    if(ie.checked) reason.push("prior infective endocarditis");
+    if(none_cardiac.checked) cardiac = false;
 
     if(!cardiac){
         output.innerHTML = `<div class="result no">❌ No prophylaxis indicated</div>`;
@@ -267,7 +238,7 @@ function calculate(){
         return;
     }
 
-    let abx = allergy.checked ? "Azithromycin" : "Amoxicillin 2g PO";
+    let abx = allergy.checked ? "Azithromycin 500 mg PO" : "Amoxicillin 2 g PO";
 
     output.innerHTML = `
     <div class="result yes">
@@ -275,10 +246,6 @@ function calculate(){
     ${abx}
     </div>`;
 
-    reasoning.innerHTML = `
-    Cardiac risk: ${reason.join(", ")}<br>
-    Procedure: high-risk dental procedure
-    `;
 }
 
 </script>
